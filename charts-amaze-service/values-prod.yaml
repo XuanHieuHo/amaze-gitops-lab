@@ -1,0 +1,12 @@
+replicaCount: 2
+ingress:
+  host: prod.amaze.local
+env:
+  APP_ENV: "prod"
+resources:
+  requests:
+    cpu: "100m"
+    memory: "64Mi"
+  limits:
+    cpu: "300m"
+    memory: "128Mi"

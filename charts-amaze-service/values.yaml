@@ -1,0 +1,39 @@
+replicaCount: 1
+
+image:
+  repository: demo-api
+  tag: "v2"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  className: nginx
+  host: local.amaze.local
+  path: /
+
+env:
+  APP_ENV: "default"
+  APP_VERSION: "v2"
+  # Goi XUYEN NAMESPACE toi redis-svc dang nam o namespace 'demo' (FQDN da hoc o Bai 2!)
+  REDIS_ADDR: "redis-svc.demo.svc.cluster.local:6379"
+
+# Chi dung cho lab local. Tren Prod/UAT cua team se inject tu HashiCorp Vault!
+secret:
+  API_KEY: "local-demo-key"
+
+resources:
+  requests:
+    cpu: "50m"
+    memory: "32Mi"
+  limits:
+    cpu: "200m"
+    memory: "64Mi"
+
+probes:
+  livenessPath: /healthz
+  readinessPath: /readyz

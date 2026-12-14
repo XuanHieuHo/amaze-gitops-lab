@@ -1,0 +1,6 @@
+apiVersion: v2
+name: amaze-service
+description: Helm chart chuan cho microservice Go/Node/Python
+type: application
+version: 0.1.0
+appVersion: "v2"
