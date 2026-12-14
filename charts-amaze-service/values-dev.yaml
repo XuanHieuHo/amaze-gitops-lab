@@ -3,5 +3,3 @@ ingress:
   host: gitops.amaze.local
 env:
   APP_ENV: "gitops-v2"
-image:
-  tag: "v999-loi"
